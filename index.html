@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-uz="Mahmud Nomozov — O‘zbekiston xalq artisti" data-ru="Махмуд Номозов — Народный артист Узбекистана" data-en="Mahmud Nomozov — People's Artist of Uzbekistan">Mahmud Nomozov — O‘zbekiston xalq artisti</title>
+    <style>
+        :root {
+            --bg-dark: #0e1116;
+            --bg-card: #161b22;
+            --gold: #d4af37;
+            --gold-hover: #f0c94d;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(212, 175, 55, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo, .award-year {
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(14, 17, 22, 0.94);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 6px;
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            border-radius: 20px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 8% 60px;
+            background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 55%);
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .badge {
+            display: inline-block;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-photo {
+            width: 380px;
+            height: 480px;
+            border-radius: 12px;
+            border: 2px solid rgba(212, 175, 55, 0.55);
+            background: var(--bg-card);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(212, 175, 55, 0.12);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            image-rendering: -webkit-optimize-contrast;
+            filter: contrast(1.06) brightness(1.04) saturate(1.03);
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            color: var(--gold);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* About & Awards */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 18px;
+            color: #d1d5db;
+            font-size: 1.05rem;
+        }
+
+        .awards-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .award-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .award-year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            min-width: 70px;
+        }
+
+        /* Music & Hits */
+        .music-section {
+            background: #0b0d11;
+        }
+
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .track-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .track-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+
+        .track-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .track-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .play-link {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .platforms {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Photo Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            height: 260px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(14, 17, 22, 0.95));
+            padding: 20px 15px 12px;
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 600;
+            text-align: left;
+            z-index: 2;
+        }
+
+        .gallery-placeholder-title {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .gallery-placeholder-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            inset: 0;
+            background: rgba(10, 12, 16, 0.94);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            flex-direction: column;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 850px;
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 1.8rem;
+            color: var(--gold);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Contacts & Booking */
+        .contacts-section {
+            background: #0b0d11;
+        }
+
+        .contact-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+        }
+
+        .contact-item label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .contact-item a, .contact-item p {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .contact-item a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.03);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .social-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .social-btn:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 100px;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .hero-photo {
+                width: 100%;
+                max-width: 350px;
+                height: 430px;
+            }
+            .about-grid, .contact-box {
+                grid-template-columns: 1fr;
+            }
+            nav a.nav-link {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MAHMUD NOMOZOV</div>
+        <nav>
+            <a href="#about" class="nav-link" data-uz="Ijod yo‘li" data-ru="Биография" data-en="Biography">Ijod yo‘li</a>
+            <a href="#awards" class="nav-link" data-uz="Unvonlar" data-ru="Награды" data-en="Awards">Unvonlar</a>
+            <a href="#music" class="nav-link" data-uz="Qo‘shiqlar" data-ru="Музыка" data-en="Music">Qo‘shiqlar</a>
+            <a href="#gallery" class="nav-link" data-uz="Fotogalereya" data-ru="Фотогалерея" data-en="Gallery">Fotogalereya</a>
+            <a href="#contacts" class="nav-link" data-uz="Aloqa" data-ru="Контакты" data-en="Contact">Aloqa</a>
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLang('uz', this)">UZ</button>
+                <button class="lang-btn" onclick="setLang('ru', this)">RU</button>
+                <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge" data-uz="O‘zbekiston va Qoraqalpog‘iston xalq artisti" data-ru="Народный артист Узбекистана и Каракалпакстана" data-en="People's Artist of Uzbekistan and Karakalpakstan">
+                O‘zbekiston va Qoraqalpog‘iston xalq artisti
+            </div>
+            <h1 data-uz="Mahmud Nomozov" data-ru="Махмуд Номозов" data-en="Mahmud Nomozov">Mahmud Nomozov</h1>
+            <p data-uz="Surxondaryo baxshichilik an’analari va zamonaviy o‘zbek estradasini uyg‘unlashtirgan betakror ovoz sohibi, bastakor va «Surxon» guruhi asoschisi." 
+               data-ru="Голос Сурхандарьи, объединивший древние традиции бахши и современную узбекскую эстраду. Певец, композитор и основатель группы «Сурхон»."
+               data-en="The voice of Surkhandarya, uniting ancient bakhshi traditions with modern Uzbek pop music. Singer, composer, and founder of the Surxon band.">
+                Surxondaryo baxshichilik an’analari va zamonaviy o‘zbek estradasini uyg‘unlashtirgan betakror ovoz sohibi, bastakor va «Surxon» guruhi asoschisi.
+            </p>
+            <div class="btn-group">
+                <a href="#music" class="btn btn-primary" data-uz="Qo‘shiqlarni tinglash" data-ru="Слушать песни" data-en="Listen to Music">Qo‘shiqlarni tinglash</a>
+                <a href="#contacts" class="btn btn-outline" data-uz="Konsertga buyurtma berish" data-ru="Заказать выступление" data-en="Book a Concert">Konsertga buyurtma berish</a>
+            </div>
+        </div>
+        <div class="hero-photo">
+            <img src="assets/photo.jpg" alt="Mahmud Nomozov — O‘zbekiston xalq artisti">
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title" data-uz="Ijod yo‘li va faoliyati" data-ru="Биография и творчество" data-en="Biography &amp; Career">Ijod yo‘li va faoliyati</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p data-uz="Mahmud Nomozov 8-mayda Surxondaryo viloyati Uzun tumanida tavallud topgan. Nizomiy nomidagi Toshkent davlat pedagogika institutini tamomlagan."
+                   data-ru="Махмуд Номозов родился 8 мая в Узунском районе Сурхандарьинской области. Выпускник Ташкентского государственного педагогического института имени Низами."
+                   data-en="Mahmud Nomozov was born on May 8 in the Uzun district of the Surkhandarya region. He graduated from Nizami Tashkent State Pedagogical Institute.">
+                    Mahmud Nomozov 8-mayda Surxondaryo viloyati Uzun tumanida tavallud topgan. Nizomiy nomidagi Toshkent davlat pedagogika institutini tamomlagan.
+                </p>
+                <p data-uz="San’atkor o‘zbek milliy estradasi va Surxondaryo hamda Qashqadaryo folklorini sintez qilib, o‘ziga xos musiqiy yo‘nalish yaratdi. Afsonaviy «Surxon» guruhi asoschisi va «Rayhon» ansambli rahbari sifatida o‘zbek san’atini jahon sahnalarida munosib namoyish etib kelmoqda."
+                   data-ru="Артист создал уникальное музыкальное направление на стыке национальной эстрады и фольклора Сурхандарьи и Кашкадарьи. Основатель легендарной группы «Сурхон» и руководитель ансамбля «Райхон», достойно представляющий культуру Узбекистана на мировых сценах."
+                   data-en="The artist created a unique musical direction blending national pop music with the folklore of Surkhandarya and Kashkadarya. As the founder of the legendary Surxon band and leader of the Rayhon ensemble, he proudly represents Uzbek culture on international stages.">
+                    San’atkor o‘zbek milliy estradasi va Surxondaryo hamda Qashqadaryo folklorini sintez qilib, o‘ziga xos musiqiy yo‘nalish yaratdi. Afsonaviy «Surxon» guruhi asoschisi va «Rayhon» ansambli rahbari sifatida o‘zbek san’atini jahon sahnalarida munosib namoyish etib kelmoqda.
+                </p>
+            </div>
+            <div class="awards-list" id="awards">
+                <div class="award-card">
+                    <div class="award-year">2000</div>
+                    <div data-uz="O‘zbekistonda xizmat ko‘rsatgan artist" data-ru="Заслуженный артист Узбекистана" data-en="Honored Artist of Uzbekistan">O‘zbekistonda xizmat ko‘rsatgan artist</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-year">2008</div>
+                    <div data-uz="O‘zbekiston xalq artisti" data-ru="Народный артист Узбекистана" data-en="People's Artist of Uzbekistan">O‘zbekiston xalq artisti</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-year">2010</div>
+                    <div data-uz="Qoraqalpog‘iston xalq artisti" data-ru="Народный артист Каракалпакстана" data-en="People's Artist of Karakalpakstan">Qoraqalpog‘iston xalq artisti</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-year">2026</div>
+                    <div data-uz="«Mehnat shuhrati» ordeni sohibi" data-ru="Кавалер ордена «Мехнат шухрати»" data-en="Recipient of the &quot;Mehnat Shuhrati&quot; Order">«Mehnat shuhrati» ordeni sohibi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="music" class="music-section">
+        <h2 class="section-title" data-uz="Saralangan qo‘shiqlar" data-ru="Избранные композиции" data-en="Featured Songs">Saralangan qo‘shiqlar</h2>
+        <div class="tracks-grid">
+            <div class="track-card">
+                <div class="track-info">
+                    <h4>Baxshiyona</h4>
+                    <span data-uz="Xalqona xit" data-ru="Народный хит" data-en="Folk Hit">Xalqona xit</span>
+                </div>
+                <a href="https://youtu.be/lnaYqP2Yb9E?si=HURez0KH69y0e9NT" target="_blank" rel="noopener noreferrer" class="play-link">YouTube →</a>
+            </div>
+            <div class="track-card">
+                <div class="track-info">
+                    <h4>Ohu-voh</h4>
+                    <span data-uz="Klassik ijro" data-ru="Классическое исполнение" data-en="Classic Performance">Klassik ijro</span>
+                </div>
+                <a href="https://youtu.be/VVUSfZdE10c?si=FzY-7fzaWIOhTH5m" target="_blank" rel="noopener noreferrer" class="play-link">YouTube →</a>
+            </div>
+            <div class="track-card">
+                <div class="track-info">
+                    <h4>Oypari</h4>
+                    <span data-uz="Surxon ohanglari" data-ru="Сурханские мотивы" data-en="Surkhandarya Melodies">Surxon ohanglari</span>
+                </div>
+                <a href="https://youtu.be/rvobbwZuSsk?si=JevXc1kUrPNCeo1d" target="_blank" rel="noopener noreferrer" class="play-link">YouTube →</a>
+            </div>
+            <div class="track-card">
+                <div class="track-info">
+                    <h4>Dodarakam (2026)</h4>
+                    <span data-uz="Yangi tarona" data-ru="Новая композиция" data-en="New Release">Yangi tarona</span>
+                </div>
+                <a href="https://youtu.be/68zC9pnxpHY?si=nbolLCtUL30ZwsMN" target="_blank" rel="noopener noreferrer" class="play-link">YouTube →</a>
+            </div>
+        </div>
+        <div class="platforms">
+            <a href="https://www.youtube.com/MahmudNomozov" target="_blank" rel="noopener noreferrer" class="btn btn-outline">YouTube</a>
+            <a href="https://music.yandex.ru/artist/6676731" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Yandex Music</a>
+            <a href="https://www.instagram.com/mahmud_nomozov_official/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title" data-uz="Fotogalereya" data-ru="Фотогалерея" data-en="Photo Gallery">Fotogalereya</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(this)">
+               <img src="assets/gallery1.jpg" alt="Mahmud Nomozov">
+               <div class="gallery-caption" data-uz="Surxon milliy libosidagi portret" data-ru="Портрет в сурхандарьинском национальном костюме" data-en="Portrait in Surkhandarya National Attire">Surxon milliy libosidagi portret</div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="assets/gallery2.jpg" alt="Ijodiy jarayon">
+                <div class="gallery-caption" data-uz="Ijodiy jarayon" data-ru="Творческий процесс" data-en="Creative Process">Ijodiy jarayon</div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="assets/gallery3.jpg" alt="Sayohat">
+                <div class="gallery-caption" data-uz="Sayohatdan lavha" data-ru="Туристическая поездка" data-en="Travel Highlights">Sayohatdan lavha</div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="assets/gallery4.jpg" alt="Davlat mukofoti">
+                <div class="gallery-caption" data-uz="Taqdirlash marosimi" data-ru="Церемония награждения" data-en="Awards Ceremony">Taqdirlash marosimi</div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="assets/gallery5.jpg" alt="Klip suratga olish">
+                <div class="gallery-caption" data-uz="Klip suratga olish jarayoni" data-ru="Съёмки клипа" data-en="Music Video Shoot">Klip suratga olish jarayoni</div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="assets/gallery6.jpg" alt="Yakkaxon konsert">
+                <div class="gallery-caption" data-uz="Yakkaxon konsert dasturi" data-ru="Сольная концертная программа" data-en="Solo Concert Program">Yakkaxon konsert dasturi</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox(event, true)">×</button>
+            <div id="lightbox-body"></div>
+        </div>
+    </div>
+
+    <section id="contacts" class="contacts-section">
+        <h2 class="section-title" data-uz="Konsert va hamkorlik uchun" data-ru="Контакты и организация концертов" data-en="Contacts &amp; Booking">Konsert va hamkorlik uchun</h2>
+        <div class="contact-box">
+            <div>
+                <div class="contact-item">
+                    <label data-uz="Prodyuser / Ma’mur" data-ru="Продюсер / Концертный директор" data-en="Producer / Concert Manager">Prodyuser / Ma’mur</label>
+                    <a href="tel:+998909479992">+998 90 947-99-92</a><br>
+                    <a href="tel:+998908748888">+998 90 874-88-88</a>
+                </div>
+                <div class="contact-item">
+                    <label data-uz="PR va reklama (Telegram)" data-ru="PR и реклама (Telegram)" data-en="PR &amp; Advertising (Telegram)">PR va reklama (Telegram)</label>
+                    <a href="https://t.me/azikjon_singer" target="_blank" rel="noopener noreferrer">@azikjon_singer</a>
+                </div>
+            </div>
+            <div>
+                <div class="contact-item">
+                    <label data-uz="Ijtimoiy tarmoqlar" data-ru="Социальные сети" data-en="Social Media">Ijtimoiy tarmoqlar</label>
+                    <div class="social-links">
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/mahmud_nomozov_official/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram" title="Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                        </a>
+                        <!-- Telegram -->
+                        <a href="https://t.me/mahmudnomozovofficial" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Telegram" title="Telegram">
+                            <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="https://www.youtube.com/MahmudNomozov" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube" title="YouTube">
+                            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/mahmudnomozov" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook" title="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <label data-uz="OAV va tashkilotchilar uchun" data-ru="Для СМИ и организаторов" data-en="For Media &amp; Organizers">OAV va tashkilotchilar uchun</label>
+                    <p style="font-size: 0.95rem; font-weight: 400; color: var(--text-muted);" data-uz="Yuqori sifatdagi afisha suratlari va texnik rayder so‘rov bo‘yicha taqdim etiladi." data-ru="Афишные фото в высоком разрешении и технический райдер предоставляются по запросу." data-en="High-resolution poster photos and the technical rider are available upon request.">
+                        Yuqori sifatdagi afisha suratlari va texnik rayder so‘rov bo‘yicha taqdim etiladi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; <span id="year"></span> <span data-uz="Mahmud Nomozov." data-ru="Махмуд Номозов." data-en="Mahmud Nomozov.">Mahmud Nomozov.</span> <span data-uz="Barcha huquqlar himoyalangan." data-ru="Все права защищены." data-en="All rights reserved.">Barcha huquqlar himoyalangan.</span></p>
+    </footer>
+
+    <script>
+        function setLang(lang, btnElement) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+
+            document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+            document.documentElement.lang = lang;
+        }
+
+        function openLightbox(card) {
+            const lightbox = document.getElementById('lightbox');
+            const body = document.getElementById('lightbox-body');
+            const img = card.querySelector('img');
+            const caption = card.querySelector('.gallery-caption').textContent;
+
+            if (img) {
+                body.innerHTML = `<img src="${img.src}" alt="${caption}"><p style="color: #d4af37; font-weight: 600;">${caption}</p>`;
+            } else {
+                const sub = card.querySelector('.gallery-placeholder-sub').textContent;
+                body.innerHTML = `<p style="color: #d4af37; font-size: 1.3rem; font-weight: 600; margin-bottom: 10px;">${caption}</p><p style="color: #9ca3af;">${sub}</p>`;
+            }
+            lightbox.classList.add('open');
+        }
+
+        function closeLightbox(event, force) {
+            if (force || event.target.id === 'lightbox') {
+                document.getElementById('lightbox').classList.remove('open');
+            }
+        }
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
